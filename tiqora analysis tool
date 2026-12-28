@@ -1,0 +1,63 @@
+app/analysis/page.js
+\<!DOCTYPE html>
+
+\<html lang="en"> \<head> \<meta charset="UTF-8"> \<meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>Tiqora Professional Analysis\</title>
+
+\<style> \*{box-sizing\:border-box} body{margin:0;background:#080e1b;color:#eaf0ff;font-family\:Arial,sans-serif} header{padding:20px;background:#111c30;border-bottom:1px solid #263650} h1{margin:0;color:#35d9b2;font-size:25px} header p{color:#9cabc4;margin-bottom:0} main{padding:15px;max-width:1100px;margin\:auto} .panel{background:#111c30;border:1px solid #263650;border-radius:12px;padding:15px;margin-bottom:15px} h2{font-size:17px;color:#35d9b2;margin-top:0} select,button{padding:12px;border-radius:7px;border:1px solid #344765;background:#1b2a43;color\:white;margin:4px;max-width:100%} button{background:#087e70;cursor\:pointer} .grid{display\:grid;grid-template-columns\:repeat(auto-fit,minmax(135px,1fr));gap:10px} .stat{background:#1a2941;padding:13px;border-radius:9px;text-align\:center} .stat strong{display\:block;font-size:23px;color:#35d9b2;margin-top:7px} .stat small{color:#a8b8d0} #lastDigit{font-size:65px;color:#35d9b2;text-align\:center;font-weight\:bold} #status{color:#ffc75e} .digits{display\:grid;grid-template-columns\:repeat(5,1fr);gap:8px} .digit{background:#1b2a43;padding:12px 3px;border-radius:8px;text-align\:center} .digit strong{display\:block;font-size:23px} .bar{height:7px;background:#35435b;border-radius:5px;margin-top:8px;overflow\:hidden} .fill{height:100%;background:#35d9b2} table{width:100%;border-collapse\:collapse;font-size:13px} td,th{padding:10px;text-align\:left;border-bottom:1px solid #293b56} .hot{color:#35d9b2} .cold{color:#ff9b85} footer{text-align\:center;color:#8495ae;padding:20px} \</style>
+
+\</head>
+
+\<body>
+
+\<header> \<h1>TIQORA\</h1> \<p>Professional Deriv Digits Analysis Engine\</p> \<p id="status">Connecting to live market...\</p> \</header>
+
+\<main>
+
+\<div class="panel"> \<h2>Market Selection\</h2> \<select id="market"> \<option value="1HZ10V">Volatility 10 (1s)\</option> \<option value="1HZ25V">Volatility 25 (1s)\</option> \<option value="1HZ50V">Volatility 50 (1s)\</option> \<option value="1HZ75V">Volatility 75 (1s)\</option> \<option value="1HZ100V">Volatility 100 (1s)\</option> \<option value="R_10">Volatility 10\</option> \<option value="R_25">Volatility 25\</option> \<option value="R_50">Volatility 50\</option> \<option value="R_75">Volatility 75\</option> \<option value="R_100">Volatility 100\</option> \</select>
+
+\<select id="window"> \<option value="10">Last 10 ticks\</option> \<option value="50">Last 50 ticks\</option> \<option value="100" selected>Last 100 ticks\</option> \<option value="500">Last 500 ticks\</option> \</select>
+
+\<button id="connect">Connect / Refresh\</button>
+
+\</div>
+
+\<div class="panel">
+\<h2>Live Market\</h2>
+\<div id="lastDigit">-\</div>
+\<div style="text-align\:center">
+Price: \<span id="price">Waiting...\</span>
+\<br>
+Latest digit: \<span id="digitText">-\</span>
+\<br>
+Ticks received: \<span id="tickCount">0\</span>
+\</div>
+\</div>
+
+\<div class="panel">
+\<h2>Market Statistics\</h2>
+\<div class="grid">
+\<div class="stat">\<small>Most appearing\</small>\<strong id="most">-\</strong>\</div>
+\<div class="stat">\<small>Second most\</small>\<strong id="second">-\</strong>\</div>
+\<div class="stat">\<small>Least appearing\</small>\<strong id="least">-\</strong>\</div>
+\<div class="stat">\<small>Even\</small>\<strong id="even">0%\</strong>\</div>
+\<div class="stat">\<small>Odd\</small>\<strong id="odd">0%\</strong>\</div>
+\<div class="stat">\<small>Over 4 (5-9)\</small>\<strong id="over">0%\</strong>\</div>
+\<div class="stat">\<small>Under 5 (0-4)\</small>\<strong id="under">0%\</strong>\</div>
+\</div>
+\</div>
+
+\<div class="panel"> \<h2>Digit Frequency Analysis\</h2> \<div class="digits" id="digits">\</div> \</div>
+
+\<div class="panel"> \<h2>Pattern Detection\</h2> \<div class="grid"> \<div class="stat">\<small>Last 10 ticks\</small>\<strong id="last10">-\</strong>\</div> \<div class="stat">\<small>Repeated digits\</small>\<strong id="repeats">0\</strong>\</div> \<div class="stat">\<small>Consecutive evens\</small>\<strong id="evens">0\</strong>\</div> \<div class="stat">\<small>Consecutive odds\</small>\<strong id="odds">0\</strong>\</div> \</div> \<p id="pattern">Waiting for market data...\</p> \</div>
+
+\<div class="panel"> \<h2>Multi-Market Comparison\</h2> \<p>Live digit-frequency comparison across volatility markets.\</p> \<table> \<thead>\<tr>\<th>Market\</th>\<th>Ticks\</th>\<th>Most frequent\</th>\<th>Least frequent\</th>\</tr>\</thead> \<tbody id="comparison">\</tbody> \</table> \<button id="compare">Start market comparison\</button> \<button id="stopCompare">Stop comparison\</button> \</div>
+
+\<div class="panel"> \<h2>Analysis Signals\</h2> \<p id="signal">Collecting market data...\</p> \<p style="color:#ffbd68">Signals are statistical observations, not guaranteed predictions or trading instructions.\</p> \</div>
+
+\</main>
+
+\<footer>TIQORA © 2026 | Professional Market Intelligence\</footer>
+
+\<script> const WS="wss\://api.derivws.com/trading/v1/options/ws/public";  let socket=null; let ticks=[]; let count=0; let comparisonSockets=[]; let comparisonData={};  const $=id=>document.getElementById(id);  function connect(){  if(socket) socket.close();   ticks=[];  count=0;  render();   $("status").textContent="Connecting...";   socket=new WebSocket(WS);   socket.onopen=()=>{   $("status").textContent="Connected - Live market";   socket.send(JSON.stringify({    ticks:$("market").value,    subscribe:1   }));  };   socket.onmessage=e=>{   const data=JSON.parse(e.data);    if(data.error){    $("status").textContent="Market error: "+data.error.message;    return;   }    if(data.tick){    const price=String(data.tick.quote);    const decimals=price.includes(".")?price.split(".")[1].length:0;    const digit=Number(price.replace(".","").slice(-1));     ticks.push(digit);    count++;     if(ticks.length>500) ticks.shift();     $("price").textContent=price;    $("lastDigit").textContent=digit;    $("digitText").textContent=digit;    $("tickCount").textContent=count;     render();   }  };   socket.onerror=()=>{   $("status").textContent="Connection error. Try reconnecting.";  };   socket.onclose=()=>{   $("status").textContent="Disconnected";  }; }  function render(){  const n=Number($("window").value);  const data=ticks.slice(-n);  const total=data.length;   const freq=Array(10).fill(0);  data.forEach(d=>freq[d]++);   const ranked=freq.map((v,i)=>({digit\:i,count\:v}))  .sort((a,b)=>b.count-a.count || a.digit-b.digit);   const pct=x=>total?(x/total\*100).toFixed(1)+"%":"0%";   $("most").textContent=total?ranked[0].digit:"-";  $("second").textContent=total?ranked[1].digit:"-";  $("least").textContent=total?ranked[9].digit:"-";   const even=data.filter(d=>d%2===0).length;  const odd=total-even;  const over=data.filter(d=>d>=5).length;   $("even").textContent=pct(even);  $("odd").textContent=pct(odd);  $("over").textContent=pct(over);  $("under").textContent=pct(total-over);   $("digits").innerHTML=freq.map((v,i)=>{   let p=total?v/total\*100:0;   let type=ranked[0].digit===i?"hot"\:ranked[9].digit===i?"cold":"";   return \`\<div class="digit">   \<strong class="${type}">${i}\</strong>   ${v} \<small>(${p.toFixed(1)}%)\</small>   \<div class="bar">\<div class="fill" style="width:${p}%">\</div>\</div>   \</div>\`;  }).join("");   const last=data.slice(-10);  $("last10").textContent=last.length?last.join(" "):"-";   let repeats=0;  for(let i=1;i\<last.length;i++)   if(last[i]===last[i-1])repeats++;   $("repeats").textContent=repeats;   let ce=0,co=0;  for(let i=last.length-1;i>=0;i--){   if(last[i]%2===0 && co===0)ce++;   else if(last[i]%2!==0 && ce===0)co++;   else break;  }   $("evens").textContent=ce;  $("odds").textContent=co;   $("pattern").textContent=total<20?  "Collecting more ticks for meaningful analysis.":  "Frequency ranking updated from "+total+" ticks.";   if(total>=50){   $("signal").textContent=   "Most frequent digit: "+ranked[0].digit+   ". Least frequent digit: "+ranked[9].digit+   ". Second most frequent: "+ranked[1].digit+   ". These are historical observations, not reliable forecasts.";  }else{   $("signal").textContent="Collecting at least 50 ticks before displaying statistical observations.";  } }  function startComparison(){  stopComparison();   const markets=["1HZ10V","1HZ25V","1HZ50V","1HZ75V","1HZ100V","R_10","R_25","R_50","R_75","R_100"];   markets.forEach(m=>{   comparisonData[m]=[];    const ws=new WebSocket(WS);   comparisonSockets.push(ws);    ws.onopen=()=>ws.send(JSON.stringify({    ticks\:m,    subscribe:1   }));    ws.onmessage=e=>{    const d=JSON.parse(e.data);     if(d.tick){     const price=String(d.tick.quote);     const digit=Number(price.replace(".","").slice(-1));      comparisonData[m].push(digit);      if(comparisonData[m].length>500)       comparisonData[m].shift();      updateComparison();    }   };  }); }  function updateComparison(){  $("comparison").innerHTML=Object.entries(comparisonData).map(([m,d])=>{   let f=Array(10).fill(0);   d.forEach(x=>f[x]++);    const max=Math.max(...f);   const min=Math.min(...f);    return \`\<tr>   \<td>${m}\</td>   \<td>${d.length}\</td>   \<td>${d.length?f.indexOf(max):"-"}\</td>   \<td>${d.length?f.indexOf(min):"-"}\</td>   \</tr>\`;  }).join(""); }  function stopComparison(){  comparisonSockets.forEach(s=>s.close());  comparisonSockets=[];  comparisonData={};  $("comparison").innerHTML=""; }  $("connect").addEventListener("click",connect); $("window").addEventListener("change",render); $("market").addEventListener("change",connect); $("compare").addEventListener("click",startComparison); $("stopCompare").addEventListener("click",stopComparison);  connect(); \</script>
+
+\</body> \</html>
